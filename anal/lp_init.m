@@ -70,8 +70,9 @@ else
 	sprintf('COR_uprog(0,1,1,''s'',1,%.0f,(0:%d)*%d,0,1)',diff(rx)/adc,mlag,adc),...
 	sprintf('COR_uprog([],1,1,''b'',1,%.0f,(0:%d)*%d,0,1)',diff(bac)/adc,mlag,adc)};
 end
-N_rcprog=vers;B_rcprog=vers;initplots=0;evalc('init_KST');evalc('init_GUP');
-%N_rcprog=vers;B_rcprog=vers;init_KST;init_GUP;
+N_rcprog=vers;B_rcprog=vers;
+initplots=0;evalc('init_KST');evalc('init_GUP');
+%init_KST;init_GUP;
 chdir(cwd)
 if exist('nsite')
  name_site=nsite;

@@ -45,7 +45,7 @@ elseif strcmp(type,'dump')
   [~,fname,~]=fileparts(file);
   h.ex=sprintf('ed%d',h.pw); h.st=sites(fix(h.st/1000)+1);
   raw=complex(iq(1:2:end),iq(2:2:end));
-  raw=raw-mean(raw);
+  %raw=raw-mean(raw);
  else
   h.ex=char(h.ex); h.st=char(h.st);
   raw=complex(iq(2:2:end),iq(1:2:end));

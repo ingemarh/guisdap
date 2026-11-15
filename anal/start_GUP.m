@@ -57,8 +57,18 @@ set(0,'DefaultFigurePaperUnits','centimeters')
 warning off backtrace
 
 %localities
+local.tfile=tempname;
 local.site=getenv('EISCATSITE');
 local.host=getenv('HOSTNAME'); if isempty(local.host), local.host=getenv('COMPUTERNAME'); end
+if isempty(local.host)
+ [d,local.host]=system('hostname');
+ if d
+  local.host=char(getHostName(java.net.InetAddress.getLocalHost));
+ else
+  local.host(end)=[];
+ end
+end
+local.host=lower(local.host);
 local.user=getenv('USER'); if isempty(local.user), local.user=getenv('USERNAME'); end
 local.tz={'UT' 0};
 local.owner='EISCAT AB';
@@ -79,7 +89,6 @@ if ~usejava('jvm') && local.matlabversion>7.4
   set(0,'DefaultAxesButtonDownFcn','zoom')
 end
 if local.matlabversion>8.4
- local.host=char(getHostName(java.net.InetAddress.getLocalHost));
  set(groot,'defaultAxesTitleFontSizeMultiplier',1)
  set(groot,'defaultAxesLabelFontSizeMultiplier',1)
  set(groot,'defaultAxesTitleFontWeight','normal')
@@ -89,7 +98,6 @@ if local.matlabversion>7.6 && local.matlabversion<7.9 && ~isempty(strfind(d,'64'
 end
 local.fn=helpers();
 clear matver d
-if ~isfield(local,'tfile'), local.tfile=tempname; end
 switch local.site
  case 'K'
   data_path='/data1/';

@@ -8,7 +8,7 @@ if name_site=='V'
  a_satch.skip=10;
  a_satch.clutter=15;
 else
- lpinit(1,:)={'lpe3d','I',1,[88 1012],[1000 4000],[8900 9900],[],10000,10,1,224,29,-1000};
+ lpinit(1,:)={'lpe3d','I',1,[88 1012],[1000 4000],[8900 9900],[],10000,10,'fsru_imp(26,4)',224,29,-1000};
  analysis_lpf.par=[1 1 diff(lpinit{expver,5})/lpinit{expver,9} 0 0 0 0 lpinit{expver,12}+1];
  analysis_lpf(1).data=0;
  analysis_lpf(1).raw=0;
@@ -27,7 +27,6 @@ else
  [analysis_lpf.loop]=deal(round(1e6/lpinit{expver,8})); % ~1s dumps
  analysis_Offsetppd=40-lpinit{expver,13};
  analysis_code=1;
- if lpinit{expver,10}<2, a_satch.prep=a_satch.prep*2; end
  a_phasepush=-634.8-21; %offset-VHFphasepush
  f_ch_Pt=1.2e6;
  if contains('IO',data_path(end))

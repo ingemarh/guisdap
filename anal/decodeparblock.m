@@ -31,11 +31,11 @@ elseif ant_id==11
 elseif ant_id==12
   p_RECloc=[19.5281,109.1322,0.0999];
 elseif ant_id==13
-  error('Skibotn not defined yet')
+  p_RECloc=[69.3399722,18.31425,.055];
 elseif ant_id==14
   p_RECloc=[68.267143 19.447805 0.4];
 elseif ant_id==15
-  error('Karesuando not defined yet')
+  p_RECloc=[68.48025 22.5235556 0.4];
 end
 
 % endtime of integration 

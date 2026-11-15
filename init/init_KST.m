@@ -102,9 +102,15 @@ elseif name_site=='D'
 elseif name_site=='W' | txrem=='3'
   p_XMITloc=[18.3492,109.6222,0.055];
   p_RECloc=[19.5982,110.7908,0.0249]; %Wenchang
+elseif name_site=='N'
+  p_RECloc=[69.3399722,18.31425,.055]; %Skibotn
+  p_XMITloc=p_RECloc;
 elseif name_site=='I' | txrem=='N'
-  %p_XMITloc=[69.583 19.21 .030]; for now
+  %p_XMITloc=[18.3492,109.6222,0.055];
   p_RECloc=[68.267143 19.447805 0.4]; %Kaiseniemi
+elseif name_site=='O'
+  %p_XMITloc=[18.3492,109.6222,0.055];
+  p_RECloc=[68.48025 22.5235556 0.4]; %Karesuvanto
 end
 
 % The calibration temperatures, which may be redefined during analysis

@@ -176,6 +176,7 @@ for aind=0:ll:laind-1;
    if contains('NIO',site)
     d_parbl(8)=1e6; % hui hui
     d_ExpInfo=strrep(d_ExpInfo,'syisr3','e3d');
+    d_raw=d_raw-mean(d_raw);
    end
 
    d_data=NaN(0,1);
