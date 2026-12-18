@@ -42,7 +42,6 @@ else
 end
 % These values will be used if not redefined later
 p_dtau=1;
-txrem
 if name_site=='T' | name_site=='K' | name_site=='S' | txrem=='T'
   ch_gain=10^4.81;
   ch_fradar=927e6;
@@ -141,7 +140,7 @@ for d_rcprog=B_rcprog:N_rcprog
      for i=1:10,fprintf('*********\n');end
   end
 
-  if ~exist('td_am')
+  if isempty(td_am)
    global td_am td_ch td_t1 td_t2 c_f
    if name_site=='T' | name_site=='V' | name_site=='L' | name_site=='P' | name_site=='Q' | name_site=='3'
     load_PS(d_rcprog,N_rcprog)

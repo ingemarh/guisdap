@@ -33,7 +33,7 @@ if ~isempty(d_saveint)
  d=strfind(d_saveint.dir,'AUTO');
  if length(d)==1
   nver=0;
-  while exist(d_saveint.dir,'dir')
+  while exist(d_saveint.dir,'dir') | nver==0
    d_saveint.dir=[d_saveint.dir(1:d-1) sprintf('%s_%s%g_%02d_%g@%s',datestr(analysis_start,29),name_expr,expver,nver,analysis_integr(1),name_site)];
    nver=nver+1;
   end

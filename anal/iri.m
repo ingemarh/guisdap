@@ -36,7 +36,7 @@ if libisloaded('libiri')
 
 jf=libpointer('int32Ptr',ones(50,1));
 %jf.value([4 5 21 23 28:30 33:35 39])=0;
-jf.value([4 5 23 29 30 33 35 39 40 45 46])=0;
+jf.value([4 5 23 29 30 33:35 39 40 45 46])=0;
 id=fix(-tim(1)/86400);
 ut=tim(1)/3600+id*24;
 iy=round(tim(2));

@@ -29,5 +29,6 @@ set(SHARE_DIRECTORY ${CMAKE_BINARY_DIR}/share)
 add_subdirectory(models/iri2026)
 add_subdirectory(models/nrlmsis2.1)
 add_subdirectory(models/irbem/source)
+
 add_subdirectory(models/irbem)
 add_subdirectory(source)
